@@ -406,6 +406,11 @@ final class LknmpGatewayGiveWP
             );
         }
 
+        // O Give precisa saber qual pagamento do Mercado Pago pertence a esta
+        // doacao: sem isso o painel fica sem o Transaction ID e nao ha como
+        // conciliar nem reembolsar pelo admin.
+        $donation->gatewayTransactionId = $paymentId;
+
         if ('approved' === $mpStatus) {
             // Sem comparar valores, dá para pagar centavos e concluir uma
             // doação de qualquer valor. Compara em centavos para evitar float.

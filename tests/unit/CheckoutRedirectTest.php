@@ -253,4 +253,46 @@ final class CheckoutRedirectTest extends TestCase
             'O submit não pode ser bloqueado quando a wallet ainda não gerou referência.'
         );
     }
+
+    /**
+     * O Give só sabe qual pagamento do Mercado Pago pertence à doação se o ID
+     * for gravado. Sem isso, conciliação e reembolso pelo admin não funcionam:
+     * o painel mostra "Transaction ID" vazio e não há como puxar o pagamento.
+     */
+    public function testReturnStoresGatewayTransactionId(): void
+    {
+        $handler = $this->methodBody(self::main(), 'get_handle_custom_payment_route');
+
+        $this->assertMatchesRegularExpression(
+            '/gatewayTransactionId\s*=\s*\$paymentId/',
+            $handler,
+            'O retorno precisa gravar o ID do pagamento na doação.'
+        );
+
+        // Precisa ser gravado antes do save(), senão não persiste.
+        $posSet = strpos($handler, 'gatewayTransactionId');
+        $posSave = strpos($handler, '$donation->save()');
+
+        $this->assertNotFalse($posSet);
+        $this->assertNotFalse($posSave);
+        $this->assertLessThan(
+            $posSave,
+            $posSet,
+            'O transaction ID precisa ser definido antes do $donation->save().'
+        );
+    }
+
+    /**
+     * O ID vem da URL, então não pode ser gravado cru.
+     */
+    public function testReturnSanitizesPaymentIdBeforeStoring(): void
+    {
+        $main = self::main();
+
+        $this->assertMatchesRegularExpression(
+            "/\\\$paymentId = sanitize_text_field\(/",
+            $main,
+            'O payment_id vindo da URL precisa ser sanitizado.'
+        );
+    }
 }
