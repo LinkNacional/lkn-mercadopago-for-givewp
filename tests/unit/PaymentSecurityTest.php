@@ -169,10 +169,17 @@ final class PaymentSecurityTest extends TestCase
     {
         $source = self::main();
 
+        // O limite vive no helper para valer nas duas rotas públicas.
         $this->assertMatchesRegularExpression(
-            '/lknmp_mp_rl_/',
+            '/rateLimitExceeded\(\s*.ref./',
             $source,
             'A rota de preferência precisa de limite por IP.'
+        );
+
+        $this->assertMatchesRegularExpression(
+            "/'lknmp_mp_rl_'/",
+            self::read('Includes/LknmpGatewayGiveWPHelper.php'),
+            'O limite precisa usar a chave lknmp_mp_rl_ por IP.'
         );
     }
 
@@ -186,7 +193,7 @@ final class PaymentSecurityTest extends TestCase
 
         $this->assertMatchesRegularExpression(
             '/cause/',
-            $source,
+            $source . self::read('Includes/LknmpGatewayGiveWPHelper.php'),
             'O motivo devolvido pelo Mercado Pago precisa ser lido e repassado.'
         );
     }
@@ -627,8 +634,8 @@ final class PaymentSecurityTest extends TestCase
 
         $handler = $this->methodBody($main, 'get_handle_custom_payment_route');
 
-        $this->assertStringContainsString(
-            'get_transient',
+        $this->assertMatchesRegularExpression(
+            '/rateLimitExceeded\(\s*.ret./',
             $handler,
             'A rota de retorno precisa de rate limit, como a de preferência.'
         );

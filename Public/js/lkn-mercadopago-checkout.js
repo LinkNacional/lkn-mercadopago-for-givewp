@@ -1,6 +1,5 @@
 let checkPaymentStatus = null;
 let totalElement = ''
-let paymentReference = ''
 
 const LknmpGatewayGiveWP = {
     id: 'lknmp-gateway-givewp',
@@ -42,13 +41,10 @@ const LknmpGatewayGiveWP = {
             throw new Error('Gateway failed');
         }
 
-        if (!paymentReference) {
-            throw new Error(lknMercadoPagoGlobals.MessageErrorToken);
-        }
-
-        return {
-            gatewayId: paymentReference
-        };
+        // O submit nao depende do botao da wallet: o servidor cria a
+        // preferencia a partir da doacao e redireciona para o checkout.
+        // Caminho 2: wallet como atalho, submit como caminho garantido.
+        return {};
     },
 
     async afterCreatePayment(response) {
@@ -270,7 +266,6 @@ const LknmpGatewayGiveWP = {
                         return;
                     }
 
-                    paymentReference = data.reference;
                     const preferenceId = data.preference_id;
 
                     const bricksBuilder = mp.bricks();

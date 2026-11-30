@@ -7,8 +7,8 @@ use Give\Donations\Models\DonationNote;
 use Give\Donations\ValueObjects\DonationStatus;
 use Give\Framework\Exceptions\Primitives\Exception;
 use Give\Framework\PaymentGateways\Commands\GatewayCommand;
-use Give\Framework\PaymentGateways\Commands\PaymentPending;
 use Give\Framework\PaymentGateways\Commands\PaymentRefunded;
+use Give\Framework\PaymentGateways\Commands\RedirectOffsite;
 use Give\Framework\PaymentGateways\Exceptions\PaymentGatewayException;
 use Give\Framework\PaymentGateways\PaymentGateway;
 use Give_DB_Form_Meta;
@@ -110,36 +110,44 @@ final class LknmpGatewayGiveWPGateway extends PaymentGateway
     public function createPayment(Donation $donation, $gatewayData)
     {
         try {
-            // A referência só é aceita se foi emitida pelo nosso endpoint de
-            // preferência. Sem isso o cliente escolheria o id da ligação.
-            $reference = isset($gatewayData['gatewayId']) ? sanitize_text_field((string) $gatewayData['gatewayId']) : '';
+            // O valor e a moeda saem da doação gravada no servidor, nunca do
+            // navegador: com valor vindo do cliente dá para pagar centavos por
+            // uma doação de qualquer valor.
+            $amount = (float) $donation->amount->formatToDecimal();
+            $currency = strtoupper((string) $donation->amount->getCurrency());
+            $reference = wp_generate_password(32, false, false);
 
-            $pinned = '' !== $reference ? get_transient('lknmp_mp_ref_' . $reference) : false;
-
-            if ('' === $reference || ! is_array($pinned) || empty($pinned['amount']) || empty($pinned['currency'])) {
-                throw new Exception(esc_html__('Invalid payment reference.', 'lknmp-gateway-givewp'));
+            if ($amount <= 0) {
+                throw new Exception(esc_html__('Invalid donation amount.', 'lknmp-gateway-givewp'));
             }
 
-            // A referência carrega valor e moeda. Se a doação chegou com outro
-            // valor, o doador pagaria diferente do que doou.
-            $pinnedCents = (int) round(((float) $pinned['amount']) * 100);
-            $donationCents = (int) round(((float) $donation->amount->formatToDecimal()) * 100);
-            $pinnedCurrency = strtoupper((string) $pinned['currency']);
-            $donationCurrency = strtoupper((string) $donation->amount->getCurrency());
+            $preference = LknmpGatewayGiveWPHelper::createPreference($amount, $currency, $reference);
 
-            if ($pinnedCents !== $donationCents || $pinnedCurrency !== $donationCurrency) {
-                throw new Exception(esc_html__('Payment amount or currency does not match the donation.', 'lknmp-gateway-givewp'));
+            if (is_wp_error($preference)) {
+                throw new Exception(esc_html($preference->get_error_message()));
             }
 
+            // O retorno do checkout acha a doação pela referência: grava o
+            // vínculo antes de mandar o doador para o Mercado Pago.
             add_option('lknmp_gateway_' . $reference, $donation->id);
             give_update_payment_meta($donation->id, 'lknmp_mp_reference', $reference);
-            give_update_payment_meta($donation->id, 'lknmp_mp_currency', $pinnedCurrency);
-            delete_transient('lknmp_mp_ref_' . $reference);
+            give_update_payment_meta($donation->id, 'lknmp_mp_currency', $currency);
+
+            $configs = LknmpGatewayGiveWPHelper::get_configs();
+            $checkoutUrl = LknmpGatewayGiveWPHelper::checkoutUrl(
+                (string) $preference['init_point'],
+                (string) $preference['sandbox_init_point'],
+                (string) $configs['token']
+            );
+
+            if ('' === $checkoutUrl) {
+                throw new Exception(esc_html__('Mercado Pago did not return a checkout URL.', 'lknmp-gateway-givewp'));
+            }
 
             LknmpGatewayGiveWPHelper::regLog(
-                'info', // logType
-                'createPayment', // category
-                esc_html__('Create payment', 'lknmp-gateway-givewp'), // description
+                'info',
+                'createPayment',
+                esc_html__('Create payment', 'lknmp-gateway-givewp'),
                 array(
                     'donation' => $donation->id,
                     'reference' => $reference
@@ -149,7 +157,10 @@ final class LknmpGatewayGiveWPGateway extends PaymentGateway
             $donation->status = DonationStatus::PENDING();
             $donation->save();
 
-            return new PaymentPending();
+            // RedirectOffsite é o único comando do Give que manda o navegador
+            // para outro site. PaymentPending cai na página de sucesso e o
+            // doador nunca passa pelo checkout.
+            return new RedirectOffsite($checkoutUrl);
         } catch (Exception $e) {
             $errorMessage = $e->getMessage();
 

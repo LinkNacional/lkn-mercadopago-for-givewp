@@ -254,17 +254,9 @@ final class LknmpGatewayGiveWP
 
         // A rota é pública e cria objeto cobrável na conta. Sem limite, vira
         // proxy para criar preferências em massa.
-        // REMOTE_ADDR vem do servidor, mas o Plugin Check exige sanitização
-        // explícita. Sem IP, a chave cai em 'unknown'.
-        $rawIp = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
-        $rateKey = 'lknmp_mp_rl_' . md5('' !== $rawIp ? $rawIp : 'unknown');
-        $hits = (int) get_transient($rateKey);
-
-        if ($hits >= 20) {
+        if (LknmpGatewayGiveWPHelper::rateLimitExceeded('ref', 20)) {
             return new WP_Error('rate_limited', 'Too many requests', array('status' => 429));
         }
-
-        set_transient($rateKey, $hits + 1, MINUTE_IN_SECONDS);
 
         $amount = (float) $request->get_param('amount');
         $currency = strtoupper(sanitize_text_field((string) $request->get_param('currency')));
@@ -317,72 +309,19 @@ final class LknmpGatewayGiveWP
             array('amount' => round($amount, 2), 'currency' => $currency),
             2 * HOUR_IN_SECONDS
         );
-        $returnUrl = rest_url('lknmp/v1/payments/checkpayment');
+        $preference = LknmpGatewayGiveWPHelper::createPreference($amount, $currency, $reference);
 
-        $response = wp_remote_post(
-            'https://api.mercadopago.com/checkout/preferences',
-            array(
-                'timeout' => 30,
-                'headers' => array(
-                    'Content-Type' => 'application/json',
-                    'Authorization' => 'Bearer ' . $accessToken,
-                ),
-                'body' => wp_json_encode(array(
-                    'items' => array(
-                        array(
-                            'id' => $reference,
-                            'title' => (string) $configs['tittle'],
-                            'description' => (string) $configs['description'],
-                            'quantity' => 1,
-                            'unit_price' => round($amount, 2),
-                            'currency_id' => $currency,
-                        ),
-                    ),
-                    'external_reference' => $reference,
-                    'back_urls' => array(
-                        'success' => add_query_arg('ref', $reference, $returnUrl),
-                        'pending' => add_query_arg('ref', $reference, $returnUrl),
-                        'failure' => add_query_arg('ref', $reference, $returnUrl),
-                    ),
-                    'auto_return' => 'approved',
-                )),
-            )
-        );
-
-        if (is_wp_error($response)) {
-            return new WP_Error('api_unreachable', 'Could not reach Mercado Pago', array('status' => 502));
-        }
-
-        $statusCode = (int) wp_remote_retrieve_response_code($response);
-        $body = json_decode((string) wp_remote_retrieve_body($response), true);
-
-        if ($statusCode < 200 || $statusCode >= 300 || ! is_array($body) || empty($body['id'])) {
-            // Repassa o motivo real (ex.: currency_id invalid) em vez de um
-            // 502 mudo que não diz o que corrigir.
-            $reason = '';
-
-            if (is_array($body)) {
-                if (! empty($body['message'])) {
-                    $reason = (string) $body['message'];
-                }
-
-                if (! empty($body['cause'][0]['description'])) {
-                    $reason .= ' ' . (string) $body['cause'][0]['description'];
-                }
-            }
-
-            return new WP_Error(
-                'preference_failed',
-                'Mercado Pago refused the preference' . ('' !== trim($reason) ? ': ' . trim($reason) : ''),
-                array('status' => 502)
-            );
+        if (is_wp_error($preference)) {
+            return $preference;
         }
 
         return new WP_REST_Response(
             array(
-                'preference_id' => (string) $body['id'],
+                'preference_id' => $preference['preference_id'],
                 'reference' => $reference,
                 'currency' => $currency,
+                'init_point' => $preference['init_point'],
+                'sandbox_init_point' => $preference['sandbox_init_point'],
             ),
             200
         );
@@ -403,15 +342,9 @@ final class LknmpGatewayGiveWP
 
         // Rota pública que chama a API do Mercado Pago com o access token da
         // conta: sem limite, uma referência vazada consome a quota do gateway.
-        $rawIp = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
-        $rateKey = 'lknmp_mp_rl_ret_' . md5('' !== $rawIp ? $rawIp : 'unknown');
-        $hits = (int) get_transient($rateKey);
-
-        if ($hits >= 30) {
+        if (LknmpGatewayGiveWPHelper::rateLimitExceeded('ret', 30)) {
             return new WP_Error('rate_limited', 'Too many requests', array('status' => 429));
         }
-
-        set_transient($rateKey, $hits + 1, MINUTE_IN_SECONDS);
 
         $configs = LknmpGatewayGiveWPHelper::get_configs();
         $accessToken = trim((string) $configs['token']);
