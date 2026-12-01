@@ -27,6 +27,12 @@ jobs:
         command: install
         dev: no
 
+    # Gera o body da release (metadados + resumo do changelog) - mesmo conteudo do PR
+    - name: Generate release body
+      run: |
+        mkdir -p dist
+        bash .github/scripts/generate-release-body.sh > dist/release-body.md
+
     # Add plugin files to a root directory
     - name: Prepare plugin folder
       run: |
@@ -59,13 +65,14 @@ jobs:
       uses: mathieudutour/github-tag-action@v6.0
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
-        custom_tag: '1.5.2' # // TODO caso necessário definir a tag da release manualmente
+        custom_tag: '1.5.3' # // TODO caso necessário definir a tag da release manualmente
 
     # Generate new release
     - name: Generate new Release
       uses: ncipollo/release-action@v1
       with:
         artifacts: "dist/${{ env.PLUGIN_NAME }}.zip"
+        bodyFile: "dist/release-body.md"
         token: ${{ secrets.GITHUB_TOKEN }}
         commit: "main"
         draft: true

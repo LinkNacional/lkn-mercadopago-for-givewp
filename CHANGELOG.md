@@ -1,3 +1,9 @@
+# 1.5.3 - 01/12/2026
+* Correção: o autoloader resolve o caminho do vendor com `__DIR__`, então o gateway carrega independente do diretório de trabalho.
+* Correção: links do readme apontam para páginas da Link Nacional em vez do WordPress.org.
+* Novo: seção de suporte e outros plugins no readme.
+* Novo: corpo da release do GitHub gerado a partir do README.txt e CHANGELOG.md.
+
 # 1.5.2 - 27/11/2026
 * Confirmacao de pagamento validada na API do Mercado Pago, sem token no navegador.
 * Conferencia de valor e moeda do pagamento com a doacao.

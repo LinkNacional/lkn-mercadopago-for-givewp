@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mercado Pago para Give 1.5.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mp-check\n"
+"Project-Id-Version: Mercado Pago para Give 1.5.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lkn-mercadopago-for-givewp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T18:55:31+00:00\n"
+"POT-Creation-Date: 2026-12-01T13:44:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lknmp-gateway-givewp\n"
@@ -137,72 +137,76 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:120
-msgid "Invalid payment reference."
+#: Public/LknmpGatewayGiveWPGateway.php:121
+msgid "Invalid donation amount."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:131
-msgid "Payment amount or currency does not match the donation."
+#: Public/LknmpGatewayGiveWPGateway.php:144
+msgid "Mercado Pago did not return a checkout URL."
+msgstr ""
+
+#: Public/LknmpGatewayGiveWPGateway.php:150
+msgid "Create payment"
 msgstr ""
 
 #. Translators: %s is the payment error message.
-#: Public/LknmpGatewayGiveWPGateway.php:163
+#: Public/LknmpGatewayGiveWPGateway.php:174
 #, php-format
 msgid "Donation failed. Reason: %s"
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:191
+#: Public/LknmpGatewayGiveWPGateway.php:202
 #: Public/LknmpGatewayGiveWPPublic.php:105
 msgid "The Name field is empty. Please fill in this field before proceeding."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:192
+#: Public/LknmpGatewayGiveWPGateway.php:203
 #: Public/LknmpGatewayGiveWPPublic.php:106
 msgid "The Name field must be at least 3 letters."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:193
+#: Public/LknmpGatewayGiveWPGateway.php:204
 msgid "The Last Name field is empty. Please fill in this field before proceeding."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:194
+#: Public/LknmpGatewayGiveWPGateway.php:205
 msgid "The Last Name field must be at least 3 letters."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:195
+#: Public/LknmpGatewayGiveWPGateway.php:206
 #: Public/LknmpGatewayGiveWPPublic.php:107
 msgid "The Email field is empty. Please fill in this field before proceeding."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:196
+#: Public/LknmpGatewayGiveWPGateway.php:207
 #: Public/LknmpGatewayGiveWPPublic.php:108
 msgid "The Email field is invalid. Please enter a valid email address."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:197
+#: Public/LknmpGatewayGiveWPGateway.php:208
 msgid "Donation of "
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:198
+#: Public/LknmpGatewayGiveWPGateway.php:209
 msgid "Mercado Pago Token was not provided or is invalid!"
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:199
+#: Public/LknmpGatewayGiveWPGateway.php:210
 msgid "Mercado Pago Public Key was not provided or is invalid!"
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:200
+#: Public/LknmpGatewayGiveWPGateway.php:211
 msgid "Payment in process, please close the current tab and follow the payment procedure in the other tab."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:201
+#: Public/LknmpGatewayGiveWPGateway.php:212
 msgid "Field not found."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:202
+#: Public/LknmpGatewayGiveWPGateway.php:213
 msgid "Field(s) not found."
 msgstr ""
 
-#: Public/LknmpGatewayGiveWPGateway.php:203
+#: Public/LknmpGatewayGiveWPGateway.php:214
 msgid "Please provide a valid value."
 msgstr ""

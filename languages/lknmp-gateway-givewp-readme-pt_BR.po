@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Link Nacional Payment Gateway for MercadoPago and GiveWP - Stable Readme (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-12-22 18:33:44+0000\n"
+"PO-Revision-Date: 2026-12-01 13:50:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -10,122 +10,53 @@ msgstr ""
 "X-Generator: GlotPress/4.1.0\n"
 "Language: pt_BR\n"
 "Project-Id-Version: Plugins - Link Nacional Payment Gateway for MercadoPago and GiveWP - Stable Readme (latest release)\n"
-
-#. Short description.
-#, gp-priority: high
-msgid "Link Nacional MercadoPago payment option for GiveWP."
-msgstr "Link Nacional opção de pagamento MercadoPago para GiveWP."
-
-#. Plugin name.
-#, gp-priority: high
-msgid "Link Nacional Payment Gateway for MercadoPago and GiveWP"
-msgstr "Gateway de Pagamento Nacional para MercadoPago e GiveWP"
+#. Found in description paragraph.
+msgid "The <a href=\"https://www.linknacional.com.br/wordpress/givewp/mercadopago/\">MercadoPago Payment Gateway for GiveWP</a> seamlessly integrates MercadoPago with the <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> donation plugin for WordPress, providing a secure and efficient solution for receiving online donations. This plugin supports multiple payment methods, recurring donations, and customizable donation forms. Enhance your donor's experience with a trusted payment gateway, boost your fundraising efforts, and manage donations effortlessly with detailed reporting and a user-friendly interface."
+msgstr "O <a href=\"https://www.linknacional.com.br/wordpress/givewp/mercadopago/\">Gateway de Pagamento MercadoPago para GiveWP</a> integra perfeitamente o MercadoPago ao plugin de doações <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> para WordPress, oferecendo uma solução segura e eficiente para receber doações online. Este plugin suporta vários métodos de pagamento, doações recorrentes e formulários de doação personalizáveis. Melhore a experiência do doador com um gateway de pagamento confiável, impulsione sua captação de recursos e gerencie as doações com relatórios detalhados e uma interface amigável."
 
 #. Found in description paragraph.
-msgid "As a payment gateway, this plugin communicates with an external API to function properly. Specifically, it connects to the following endpoint: <a href=\"https://api.mercadopago.com\">https://api.mercadopago.com</a>, which is used to process transactions securely."
-msgstr "Como um gateway de pagamento, este plugin se comunica com uma API externa para funcionar corretamente. Especificamente, ele se conecta ao seguinte endpoint: <a href=\"https://api.mercadopago.com\">https://api.mercadopago.com</a>, que é usado para processar transações de forma segura."
+msgid "<a href=\"https://www.mercadopago.com.br\">MercadoPago</a> is a leading online payment solution in Latin America, offering a comprehensive suite of services for secure and convenient financial transactions. As the fintech arm of Mercado Libre, one of the region's largest e-commerce platforms, Mercado Pago provides a reliable and user-friendly payment gateway for businesses and individuals alike."
+msgstr "O <a href=\"https://www.mercadopago.com.br\">MercadoPago</a> é uma das principais soluções de pagamento online da América Latina, oferecendo um conjunto completo de serviços para transações financeiras seguras e convenientes. Como o braço fintech do Mercado Livre, uma das maiores plataformas de comércio eletrônico da região, o Mercado Pago oferece um gateway de pagamento confiável e fácil de usar para empresas e pessoas físicas."
+
+#. Found in description paragraph.
+msgid "<strong>Features</strong>"
+msgstr "<strong>Recursos</strong>"
+
+#. Found in description list item.
+msgid "Accept donations with Mercado Pago credit and debit cards directly in your GiveWP forms."
+msgstr "Aceite doações com cartões de crédito e débito do Mercado Pago diretamente nos seus formulários do GiveWP."
+
+#. Found in description list item.
+msgid "Checkout rendered by the Mercado Pago JS SDK, so card data never touches your server."
+msgstr "Checkout renderizado pelo SDK JS do Mercado Pago, então os dados do cartão nunca passam pelo seu servidor."
+
+#. Found in description list item.
+msgid "Donation amount and currency validated against the Mercado Pago API before the donation is marked as complete."
+msgstr "Valor e moeda da doação validados na API do Mercado Pago antes de a doação ser marcada como concluída."
+
+#. Found in description list item.
+msgid "Debug option to inspect the gateway requests when a checkout does not behave as expected."
+msgstr "Opção de depuração para inspecionar as requisições do gateway quando um checkout não se comporta como esperado."
+
+#. Found in description list item.
+msgid "Fully translated interface for Brazilian donors (pt_BR)."
+msgstr "Interface totalmente traduzida para doadores brasileiros (pt_BR)."
+
+#. Found in description paragraph.
+msgid "<strong>Dependencies</strong>"
+msgstr "<strong>Dependências</strong>"
 
 #. Found in description paragraph.
 msgid "This plugin adds Mercado Pago as a payment option for the GiveWP donation plugin. It uses the <a href=\"https://www.mercadopago.com.br/developers/pt/reference\">Mercado Pago API</a> to process transactions. To use this plugin, you must have an active Mercado Pago account."
-msgstr "Este plugin adiciona o Mercado Pago como uma opção de pagamento para o plugin de doações GiveWP. Ele utiliza a <a href=\"https://www.mercadopago.com.br/developers/pt/reference\">API do Mercado Pago</a> para processar transações. Para utilizar este plugin, você deve ter uma conta ativa no Mercado Pago."
-
-#. Found in faq list item.
-msgid "Yes, it is necessary to configure the token and public key according to your Mercado Pago account."
-msgstr "Sim, é necessário configurar o token e a chave pública de acordo com a sua conta do Mercado Pago."
-
-#. Found in faq list item.
-msgid "Have installed the GiveWP plugin."
-msgstr "Tenha instalado o plugin GiveWP."
-
-#. Found in faq list item.
-msgid "This plugin is released under a GPLv3 license."
-msgstr "Este plugin é lançado sob uma licença GPLv3."
-
-#. Found in faq header.
-msgid "Is it necessary to edit the settings? Which are they?"
-msgstr "É necessário editar as configurações? Quais são elas?"
-
-#. Found in faq header.
-msgid "What do I need to use this plugin?"
-msgstr "O que eu preciso para usar este plugin?"
-
-#. Found in faq header.
-msgid "What is the license of the plugin?"
-msgstr "Qual é a licença do plugin?"
-
-#. Found in installation paragraph.
-msgid "The Link Nacional MercadoPago for GiveWP plugin is now live and working."
-msgstr "O plugin Link Nacional MercadoPago para o GiveWP está agora ativo e funcionando."
-
-#. Found in installation paragraph.
-msgid "Save  your settings."
-msgstr "Salve suas configurações."
-
-#. Found in installation paragraph.
-msgid "Under \"Payment Gateways\", locate \"Mercado Pago\" and configure settings."
-msgstr "Em \"Portões de Pagamento\", localize \"Mercado Pago\" e configure as configurações."
-
-#. Found in installation paragraph.
-msgid "Access GiveWP settings from the WordPress admin dashboard."
-msgstr "Acesse as configurações do GiveWP a partir do painel de administração do WordPress."
-
-#. Found in installation list item, installation paragraph.
-msgid "Enter the necessary configuration information, such as Mercado Pago TOKEN and PUBLIC KEY. Additionally, also customize the title and description that will appear at checkout."
-msgstr "Digite as informações de configuração necessárias, como o TOKEN e CHAVE PÚBLICA do Mercado Pago. Além disso, também personalize o título e a descrição que aparecerão na finalização de compra."
-
-#. Found in installation list item.
-msgid "Locate “Mercado Pago” in the list of payment methods and go to settings."
-msgstr "Localize \"Mercado Pago\" na lista de métodos de pagamento e vá para as configurações."
-
-#. Found in installation list item.
-msgid "In the \"Payments Gateways\" tab, you'll see a list of available payment methods."
-msgstr "Na aba \"Portais de Pagamento\", você verá uma lista de métodos de pagamento disponíveis."
-
-#. Found in installation list item.
-msgid "In the sidebar menu, click on \"Donations\" and then on \"Settings\"."
-msgstr "Na barra lateral, clique em \"Doações\" e então em \"Configurações\"."
-
-#. Found in installation list item.
-msgid "After installing the plugin, access the WordPress admin dashboard and navigate to the GiveWP settings."
-msgstr "Após instalar o plugin, acesse o painel de administração do WordPress e navegue até as configurações do GiveWP."
-
-#. Found in installation header.
-msgid "Payments Settings"
-msgstr "Configurações de Pagamento"
+msgstr "Este plugin adiciona o Mercado Pago como uma opção de pagamento para o plugin de doações GiveWP. Ele usa a <a href=\"https://www.mercadopago.com.br/developers/pt/reference\">API do Mercado Pago</a> para processar transações. Para usar este plugin, você precisa ter uma conta ativa no Mercado Pago."
 
 #. Found in description paragraph.
-msgid "You have successfully configured the MercadoPago National Link for GiveWP and allowed your customers to choose to pay for donations with Mercado Pago."
-msgstr "Você configurou com sucesso o Link Nacional do MercadoPago para o GiveWP e permitiu que seus clientes escolham pagar por doações com o Mercado Pago."
+msgid "As a payment gateway, this plugin communicates with an external API to function properly. Specifically, it connects to the following endpoint: <a href=\"https://api.mercadopago.com\">https://api.mercadopago.com</a>, which is used to process transactions securely."
+msgstr "Como gateway de pagamento, este plugin se comunica com uma API externa para funcionar corretamente. Especificamente, ele se conecta ao seguinte endpoint: <a href=\"https://api.mercadopago.com\">https://api.mercadopago.com</a>, usado para processar transações com segurança."
 
 #. Found in description paragraph.
-msgid "Save your settings."
-msgstr "Salve suas configurações."
-
-#. Found in description paragraph.
-msgid "In the GiveWP, navigate to settings, then 'Payments Gateways', and activate 'Mercado Pago'."
-msgstr "No GiveWP, navegue até configurações, então 'Formas de Pagamento', e ative 'Mercado Pago'."
-
-#. Found in description paragraph.
-msgid "Download and activate the plugin."
-msgstr "Baixe e ative o plugin."
-
-#. Found in description paragraph.
-msgid "Search the WordPress sidebar for 'Link Nacional MercadoPago for GiveWP'."
-msgstr "Pesquise na barra lateral do WordPress por 'Link Nacional MercadoPago para Give WP'."
-
-#. Found in description paragraph.
-msgid "<strong>User instructions</strong>"
-msgstr "<strong>Instruções do usuário</strong>"
-
-#. Found in description paragraph.
-msgid ""
-"As a Payment Gateway this plugin contacts these external resources to complete the payment:\n"
-"<a href=\"https://api.mercadopago.com/checkout/preferences\">Mercado Pago Checkout API</a>\n"
-"<a href=\"https://sdk.mercadopago.com/js/v2\">Mercado Pago Checkout JS SDK</a>"
-msgstr ""
-"Como um Gateway de Pagamento, este plugin entra em contato com esses recursos externos para concluir o pagamento:\n"
-"<a href=\"https://api.mercadopago.com/checkout/preferences\">Mercado Pago Checkout API</a>\n"
-"<a href=\"https://sdk.mercadopago.com/js/v2\">Mercado Pago Checkout JS SDK</a>"
+msgid "<a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> is needed for the plugin to work."
+msgstr "O <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> é necessário para o plugin funcionar."
 
 #. Found in description paragraph.
 msgid ""
@@ -136,35 +67,166 @@ msgstr ""
 "O <a href=\"https://github.com/mercadopago/sdk-js\">MercadoPago sdk-js</a> é necessário para o plugin funcionar. <a href=\"https://www.mercadopago.com.br/developers/pt/docs/checkout-pro/integrate-checkout-pro/web\">Saiba mais</a>."
 
 #. Found in description paragraph.
-msgid "<a href=\"https://wordpress.org/plugins/give/\">GiveWP</a> is needed for the plugin to work."
-msgstr "O <a href=\"https://wordpress.org/plugins/give/\">GiveWP</a> é necessário para que o plugin funcione."
+msgid ""
+"As a Payment Gateway this plugin contacts these external resources to complete the payment:\n"
+"<a href=\"https://api.mercadopago.com/checkout/preferences\">Mercado Pago Checkout API</a>\n"
+"<a href=\"https://sdk.mercadopago.com/js/v2\">Mercado Pago Checkout JS SDK</a>"
+msgstr ""
+"Como gateway de pagamento, este plugin acessa estes recursos externos para concluir o pagamento:\n"
+"<a href=\"https://api.mercadopago.com/checkout/preferences\">Mercado Pago Checkout API</a>\n"
+"<a href=\"https://sdk.mercadopago.com/js/v2\">Mercado Pago Checkout JS SDK</a>"
 
 #. Found in description paragraph.
-msgid "<strong>Dependencies</strong>"
-msgstr "<strong>Dependências</strong>"
+msgid "<strong>Support & More Plugins</strong>"
+msgstr "<strong>Suporte e mais plugins</strong>"
 
 #. Found in description paragraph.
-msgid "<a href=\"https://www.mercadopago.com.br\">MercadoPago</a> is a leading online payment solution in Latin America, offering a comprehensive suite of services for secure and convenient financial transactions. As the fintech arm of Mercado Libre, one of the region’s largest e-commerce platforms, Mercado Pago provides a reliable and user-friendly payment gateway for businesses and individuals alike."
-msgstr "<a href=\"https://www.mercadopago.com.br\">MercadoPago</a> é uma solução líder de pagamento on-line na América Latina, oferecendo uma ampla gama de serviços para transações financeiras seguras e convenientes. Como o braço fintech do Mercado Livre, uma das maiores plataformas de e-commerce da região, o Mercado Pago fornece um gateway de pagamento confiável e fácil de usar para empresas e indivíduos."
+msgid "For support or questions, visit our website at <a href=\"https://www.linknacional.com.br\">Link Nacional</a> or contact us at contato@linknacional.com."
+msgstr "Para suporte ou dúvidas, visite nosso site em <a href=\"https://www.linknacional.com.br\">Link Nacional</a> ou fale conosco em contato@linknacional.com."
 
 #. Found in description paragraph.
-msgid "The <a href=\"https://www.linknacional.com.br/wordpress/givewp/mercadopago/\">MercadoPago Payment Gateway for GiveWP</a> seamlessly integrates MercadoPago with the GiveWP donation plugin for WordPress, providing a secure and efficient solution for receiving online donations. This plugin supports multiple payment methods, recurring donations, and customizable donation forms. Enhance your donor's experience with a trusted payment gateway, boost your fundraising efforts, and manage donations effortlessly with detailed reporting and a user-friendly interface."
-msgstr "O <a href=\"https://www.linknacional.com.br/wordpress/givewp/mercadopago/\">Gateway de Pagamento MercadoPago para GiveWP</a> integra perfeitamente o MercadoPago com o plugin de doações GiveWP para o WordPress, fornecendo uma solução segura e eficiente para receber doações on-line. Este plugin suporta vários métodos de pagamento, doações recorrentes e formulários de doação personalizados. Aprimore a experiência do seu doador com um gateway de pagamento confiável, impulsione seus esforços de arrecadação de fundos e gerencie doações sem esforço com relatórios detalhados e uma interface amigável para o usuário."
+msgid "Explore our other <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a> plugins for <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> at <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Link Nacional — GiveWP Solutions</a>."
+msgstr "Conheça nossos outros plugins para <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a> e <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> em <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Link Nacional — Soluções para GiveWP</a>."
+
+#. Found in description paragraph.
+msgid "<strong>User instructions</strong>"
+msgstr "<strong>Instruções do usuário</strong>"
+
+#. Found in description paragraph.
+msgid "1. Search the WordPress sidebar for 'Link Nacional MercadoPago for GiveWP'."
+msgstr "1. Procure na barra lateral do WordPress por 'Link Nacional MercadoPago for GiveWP'."
+
+#. Found in description paragraph.
+msgid "2. Download and activate the plugin."
+msgstr "2. Baixe e ative o plugin."
+
+#. Found in description paragraph.
+msgid "3. In the GiveWP, navigate to settings, then 'Payments Gateways', and activate 'Mercado Pago'."
+msgstr "3. No GiveWP, navegue até as configurações, depois em 'Payments Gateways', e ative 'Mercado Pago'."
+
+#. Found in description paragraph.
+msgid "4. Save your settings."
+msgstr "4. Salve suas configurações."
+
+#. Found in description paragraph.
+msgid "You have successfully configured the MercadoPago National Link for GiveWP and allowed your customers to choose to pay for donations with Mercado Pago."
+msgstr "Você configurou com sucesso o Link Nacional do MercadoPago para o GiveWP e permitiu que seus clientes escolham pagar por doações com o Mercado Pago."
+
+#. Found in installation list item.
+msgid "Access GiveWP settings from the WordPress admin dashboard."
+msgstr "Acesse as configurações do GiveWP a partir do painel de administração do WordPress."
+
+#. Found in installation list item.
+msgid "Under \"Payment Gateways\", locate \"Mercado Pago\" and configure settings."
+msgstr "Em \"Payment Gateways\", localize \"Mercado Pago\" e configure as opções."
+
+#. Found in installation list item.
+msgid "Enter the necessary configuration information, such as Mercado Pago TOKEN and PUBLIC KEY. Additionally, also customize the title and description that will appear at checkout."
+msgstr "Digite as informações de configuração necessárias, como o TOKEN e CHAVE PÚBLICA do Mercado Pago. Além disso, também personalize o título e a descrição que aparecerão na finalização de compra."
+
+#. Found in installation list item.
+msgid "Save your settings."
+msgstr "Salve suas configurações."
+
+#. Found in installation paragraph.
+msgid "The Link Nacional MercadoPago for GiveWP plugin is now live and working."
+msgstr "O plugin Link Nacional MercadoPago para o GiveWP está agora ativo e funcionando."
+
+#. Found in installation header.
+msgid "Payments Settings"
+msgstr "Configurações de Pagamento"
+
+#. Found in installation list item.
+msgid "After installing the plugin, access the WordPress admin dashboard and navigate to the GiveWP settings."
+msgstr "Após instalar o plugin, acesse o painel de administração do WordPress e navegue até as configurações do GiveWP."
+
+#. Found in installation list item.
+msgid "In the sidebar menu, click on \"Donations\" and then on \"Settings\"."
+msgstr "No menu lateral, clique em \"Donations\" e depois em \"Settings\"."
+
+#. Found in installation list item.
+msgid "In the \"Payments Gateways\" tab, you'll see a list of available payment methods."
+msgstr "Na aba \"Payments Gateways\", você verá uma lista de métodos de pagamento disponíveis."
+
+#. Found in installation list item.
+msgid "Locate \"Mercado Pago\" in the list of payment methods and go to settings."
+msgstr "Localize \"Mercado Pago\" na lista de métodos de pagamento e acesse as configurações."
+
+#. Found in faq header.
+msgid "What is the license of the plugin?"
+msgstr "Qual é a licença do plugin?"
+
+#. Found in faq list item.
+msgid "This plugin is released under a GPLv3 license."
+msgstr "Este plugin é lançado sob uma licença GPLv3."
+
+#. Found in faq header.
+msgid "What do I need to use this plugin?"
+msgstr "O que eu preciso para usar este plugin?"
+
+#. Found in faq list item.
+msgid "Have installed the GiveWP plugin."
+msgstr "Tenha instalado o plugin GiveWP."
+
+#. Found in faq header.
+msgid "Is it necessary to edit the settings? Which are they?"
+msgstr "É necessário editar as configurações? Quais são elas?"
+
+#. Found in faq list item.
+msgid "Yes, it is necessary to configure the token and public key according to your Mercado Pago account."
+msgstr "Sim, é necessário configurar o token e a chave pública de acordo com a sua conta do Mercado Pago."
+
+#. Found in faq header.
+msgid "Does the plugin work with the GiveWP form builder (v3)?"
+msgstr "O plugin funciona com o construtor de formulários do GiveWP (v3)?"
+
+#. Found in faq list item.
+msgid "Yes, it registers as a GiveWP gateway and works with the new donation form builder."
+msgstr "Sim, ele se registra como um gateway do GiveWP e funciona com o novo construtor de formulários de doação."
+
+#. Found in screenshot description.
+msgid "Mercado Pago settings inside GiveWP payment gateways."
+msgstr "Configurações do Mercado Pago dentro dos gateways de pagamento do GiveWP."
+
+#. Found in screenshot description.
+msgid "Mercado Pago checkout on a donation form."
+msgstr "Checkout do Mercado Pago em um formulário de doação."
+
+#. Found in screenshot description.
+msgid "Payment confirmation for a completed donation."
+msgstr "Confirmação de pagamento de uma doação concluída."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<em>2026/12/01</em>\n"
+"* Fix: autoloader now resolves its vendor path with __DIR__, so the gateway loads regardless of the current working directory.\n"
+"* Fix: readme links point to Link Nacional pages instead of WordPress.org.\n"
+"* New: support and more-plugins section in the readme.\n"
+"* New: GitHub release body generated from README.txt and CHANGELOG.md."
+msgstr ""
+"<em>01/12/2026</em>\n"
+"* Correção: o autoloader agora resolve o caminho do vendor com __DIR__, então o gateway carrega independente do diretório de trabalho.\n"
+"* Correção: links do readme apontam para páginas da Link Nacional em vez do WordPress.org.\n"
+"* Novo: seção de suporte e mais plugins no readme.\n"
+"* Novo: corpo da release do GitHub gerado a partir do README.txt e CHANGELOG.md."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
 msgid ""
 "<em>2026/11/27</em>\n"
-"* Payment confirmation validated against the Mercado Pago API, no token in the browser;\n"
-"* Check of the payment amount and currency against the donation;\n"
-"* Support for the currency selected in multi-currency plugins;\n"
-"* Rate limit on preference creation."
+"* Payment confirmation validated against the Mercado Pago API, no token in the browser.\n"
+"* Check of the payment amount and currency against the donation.\n"
+"* Support for the currency selected in multi-currency plugins.\n"
+"* Rate limit on preference creation.\n"
+"* Fix pt_BR translation: files named after the text domain and English source strings."
 msgstr ""
 "<em>27/11/2026</em>\n"
-"* Confirmação de pagamento validada na API do Mercado Pago, sem token no navegador;\n"
-"* Conferência de valor e moeda do pagamento com a doação;\n"
-"* Suporte a moeda escolhida nos plugins de multimoeda;\n"
-"* Limite de requisições na criação de preferência."
+"* Confirmação de pagamento validada na API do Mercado Pago, sem token no navegador.\n"
+"* Conferência de valor e moeda do pagamento com a doação.\n"
+"* Suporte à moeda escolhida nos plugins de multimoeda.\n"
+"* Limite de requisições na criação de preferência.\n"
+"* Tradução pt_BR corrigida: arquivos com o text domain correto e strings de origem em inglês."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
@@ -181,8 +243,8 @@ msgid ""
 "<em>2025/04/22</em>\n"
 "* Update in the MercadoPago button generation script."
 msgstr ""
-"<em>2025/04/22</em>\n"
-"* Atualização no script de geração do botão MercadoPago."
+"<em>22/04/2025</em>\n"
+"* Atualização no script de geração do botão do MercadoPago."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
@@ -190,17 +252,8 @@ msgid ""
 "<em>2025/04/02</em>\n"
 "* Error retrieving cache through the script."
 msgstr ""
-"<em>2025/04/02</em>\n"
-"* Erro ao recuperar o cache através do script."
-
-#. Found in changelog paragraph.
-#, gp-priority: low
-msgid ""
-"<em>2025/03/21</em>\n"
-"* Fix in custom input."
-msgstr ""
-"<em>2025/03/21</em>\n"
-"* Correção na entrada personalizada."
+"<em>02/04/2025</em>\n"
+"* Erro ao obter o cache através do script."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
@@ -209,7 +262,16 @@ msgid ""
 "* Feedback pages for the MercadoPago sandbox environment."
 msgstr ""
 "<em>19/03/2025</em>\n"
-"* Páginas de comentário ou sugestão para o ambiente de sandbox do MercadoPago."
+"* Páginas de feedback para o ambiente de sandbox do MercadoPago."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<em>2025/03/21</em>\n"
+"* Fix in custom input."
+msgstr ""
+"<em>21/03/2025</em>\n"
+"* Correção no campo personalizado."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
@@ -217,7 +279,7 @@ msgid ""
 "<em>2025/03/12</em>\n"
 "* Fix in the conversion of the value to float."
 msgstr ""
-"<em>2025/03/12</em>\n"
+"<em>12/03/2025</em>\n"
 "* Correção na conversão do valor para float."
 
 #. Found in changelog paragraph.
@@ -225,7 +287,9 @@ msgstr ""
 msgid ""
 "<em>2025/01/08</em>\n"
 "* Add configuration to enable debug."
-msgstr "<em>2025/01/08</em> * Adicionar configuração para ativar depuração."
+msgstr ""
+"<em>08/01/2025</em>\n"
+"* Adição de configuração para habilitar depuração."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
@@ -235,32 +299,39 @@ msgid ""
 "* Improved payment flow."
 msgstr ""
 "<em>26/11/2024</em>\n"
-"* Corrigido redirecionamento de URL.\n"
-"* Melhorado fluxo de pagamento."
+"* Correção na URL de redirecionamento.\n"
+"* Melhoria no fluxo de pagamento."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
 msgid ""
-"<em>2024/05/31</em>\n"
-"* Plugin launch."
+"<em>2024/09/27</em>\n"
+"* Fixed bug on Mercado Pago SDK load."
 msgstr ""
-"<em>31/05/2024</em>\n"
-"* Lançamento do plugin."
+"<em>27/09/2024</em>\n"
+"* Correção de problema no carregamento do SDK do Mercado Pago."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
 msgid ""
-"<em>2024/08/05</em>\n"
-"* Message added when inserting the Mercado Pago token;\n"
-"* Plugin namespace updated;\n"
-"* Refactor with new WordPress guidelines;\n"
-"* Update README."
+"<em>2024/09/25</em>\n"
+"* Update documentation;\n"
+"* Fix translation mismatch issues;\n"
+"* Change option names to avoid collisions."
 msgstr ""
-"<em>2024/08/05</em>\n"
-"* Mensagem adicionada ao inserir o token do Mercado Pago;\n"
-"* Namespace do plugin atualizado;\n"
-"* Refatoração de acordo com as novas diretrizes do WordPress;\n"
-"* Atualização do README."
+"<em>25/09/2024</em>\n"
+"* Atualização da documentação;\n"
+"* Correção de problemas de divergência de tradução;\n"
+"* Mudança nos nomes das opções para evitar colisões."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<em>2024/09/10</em>\n"
+"* Refactor with requested name and slug changes."
+msgstr ""
+"<em>10/09/2024</em>\n"
+"* Refatoração com as mudanças de nome e slug solicitadas."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
@@ -272,38 +343,31 @@ msgid ""
 "* Notice of plugin inapplicability in the classic and multistep form"
 msgstr ""
 "<em>15/08/2024</em>\n"
-"* Correção na renderização do plugin\n"
+"* Renderização do plugin corrigida\n"
 "* Correção na alteração do método de pagamento\n"
 "* Diretrizes do WordPress aplicadas\n"
-"* Aviso de inaplicabilidade do plugin no formulário clássico e multietapas"
+"* Aviso de inaplicabilidade do plugin no formulário clássico e multistep"
 
 #. Found in changelog paragraph.
 #, gp-priority: low
 msgid ""
-"<em>2024/09/10</em>\n"
-"* Refactor with requested name and slug changes."
+"<em>2024/08/05</em>\n"
+"* Message added when inserting the Mercado Pago token;\n"
+"* Plugin namespace updated;\n"
+"* Refactor with new WordPress guidelines;\n"
+"* Update README."
 msgstr ""
-"<em>2024/09/10</em>\n"
-"* Refatorar com as mudanças de nome e slug solicitadas."
+"<em>05/08/2024</em>\n"
+"* Mensagem adicionada ao inserir o token do Mercado Pago;\n"
+"* Namespace do plugin atualizado;\n"
+"* Refatoração com as novas diretrizes do WordPress;\n"
+"* Atualização do README."
 
 #. Found in changelog paragraph.
 #, gp-priority: low
 msgid ""
-"<em>2024/09/25</em>\n"
-"* Update documentation;\n"
-"* Fix translation mismatch issues;\n"
-"* Change option names to avoid collisions."
+"<em>2024/05/31</em>\n"
+"* Plugin launch."
 msgstr ""
-"<em>2024/09/25</em>\n"
-"* Atualizar documentação;\n"
-"* Corrigir problemas de tradução;\n"
-"* Alterar nomes de opções para evitar colisões."
-
-#. Found in changelog paragraph.
-#, gp-priority: low
-msgid ""
-"<em>2024/09/27</em>\n"
-"* Fixed bug on Mercado Pago SDK load."
-msgstr ""
-"<em>27/09/2024</em>\n"
-"* Erro corrigido no carregamento do SDK do Mercado Pago."
+"<em>31/05/2024</em>\n"
+"* Lançamento do plugin."
