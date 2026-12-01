@@ -6,7 +6,7 @@ on:
 env:
   PLUGIN_NAME: lknmp-gateway-givewp
   PHP_VERSION: "8.1"
-  DEPLOY_TAG: "1.5.2"
+  DEPLOY_TAG: "1.5.3"
 
 jobs:
   deploy-to-wp:
