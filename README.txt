@@ -1,10 +1,10 @@
-=== Link Nacional Payment Gateway for MercadoPago and GiveWP ===
+=== MercadoPago Checkout for GiveWP ===
 Contributors: linknacional
 Donate link: https://www.linknacional.com.br/wordpress/givewp/
 Tags: givewp, payment, mercadopago, card, donations
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 Requires PHP: 8.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -104,6 +104,14 @@ The Link Nacional MercadoPago for GiveWP plugin is now live and working.
 
 == Changelog ==
 
+= 1.5.4 = *2026/12/07*
+* Fix: the gateway helper resolves WP_Error, so a failed preference returns the real error instead of a fatal.
+* Fix: the checkout error message shows the reason sent by Mercado Pago instead of a generic invalid-token warning.
+* Fix: the donation amount is parsed with the currency's own separators, so a foreign currency is no longer multiplied by 1000.
+* Fix: the back-to-site button returns the donor to the donation form instead of the JSON REST route.
+* Fix: a payment that was not completed returns to the site instead of failing with a 404.
+* New: plugin renamed to MercadoPago Checkout for GiveWP.
+
 = 1.5.3 = *2026/12/01*
 * Fix: autoloader now resolves its vendor path with __DIR__, so the gateway loads regardless of the current working directory.
 * Fix: readme links point to Link Nacional pages instead of WordPress.org.
@@ -169,6 +177,9 @@ The Link Nacional MercadoPago for GiveWP plugin is now live and working.
 * Plugin launch.
 
 == Upgrade Notice ==
+
+= 1.5.4 =
+* Critical fixes: fatal on a failed preference, amount multiplied by 1000 with a foreign currency, and the return from checkout.
 
 = 1.5.3 =
 * Autoloader fix so the gateway always loads, plus readme updates.

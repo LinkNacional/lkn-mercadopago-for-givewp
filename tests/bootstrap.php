@@ -1,6 +1,6 @@
 <?php
 /**
- * PHPUnit bootstrap — Mercado Pago para Give.
+ * PHPUnit bootstrap — MercadoPago Checkout for GiveWP.
  *
  * Os testes unitários validam o fonte sem subir o WordPress: bastam as
  * constantes do plugin e o autoloader do Composer.

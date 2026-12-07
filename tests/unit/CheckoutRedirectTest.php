@@ -261,7 +261,7 @@ final class CheckoutRedirectTest extends TestCase
      */
     public function testReturnStoresGatewayTransactionId(): void
     {
-        $handler = $this->methodBody(self::main(), 'get_handle_custom_payment_route');
+        $handler = $this->methodBody(self::main(), 'process_payment_return');
 
         $this->assertMatchesRegularExpression(
             '/gatewayTransactionId\s*=\s*\$paymentId/',

@@ -1,6 +1,6 @@
 <?php
 /**
- * Invariantes de segurança do gateway Mercado Pago para GiveWP.
+ * Invariantes de segurança do gateway MercadoPago Checkout for GiveWP.
  *
  * Testes de regra estática do fonte: travam os defeitos que permitem
  * confirmar doação sem pagamento e vazar a credencial da conta.
@@ -632,7 +632,7 @@ final class PaymentSecurityTest extends TestCase
     {
         $main = self::main();
 
-        $handler = $this->methodBody($main, 'get_handle_custom_payment_route');
+        $handler = $this->methodBody($main, 'process_payment_return');
 
         $this->assertMatchesRegularExpression(
             '/rateLimitExceeded\(\s*.ret./',

@@ -3,6 +3,7 @@
 namespace Lknmp\Gateway\Includes;
 use Give\Log\LogFactory;
 use DateTime;
+use WP_Error;
 
 /**
  * Fired during plugin deactivation
@@ -73,7 +74,7 @@ abstract class LknmpGatewayGiveWPHelper {
             esc_html__('Give', 'lknmp-gateway-givewp'),
             esc_html__('installed and active, version', 'lknmp-gateway-givewp'),
             esc_html(LKNMP_GATEWAY_MIN_GIVE_VERSION),
-            esc_html__('for the Mercado Pago for GiveWP plugin to activate', 'lknmp-gateway-givewp')
+            esc_html__('for the MercadoPago Checkout for GiveWP plugin to activate', 'lknmp-gateway-givewp')
         );
 
         echo wp_kses_post($message);
@@ -142,7 +143,7 @@ abstract class LknmpGatewayGiveWPHelper {
      *
      * @return array|WP_Error
      */
-    public static function createPreference(float $amount, string $currency, string $reference) {
+    public static function createPreference(float $amount, string $currency, string $reference, string $formUrl = '') {
         $configs = self::get_configs();
         $accessToken = trim((string) $configs['token']);
 
@@ -150,7 +151,9 @@ abstract class LknmpGatewayGiveWPHelper {
             return new WP_Error('missing_token', 'Mercado Pago token not configured', array('status' => 500));
         }
 
-        $returnUrl = rest_url('lknmp/v1/payments/checkpayment');
+        // O navegador do doador nao pode cair na rota REST: ela responde
+        // JSON, e o botao "voltar para o site" mostrava o erro cru.
+        $returnUrl = self::return_url($reference, $formUrl);
 
         $response = wp_remote_post(
             'https://api.mercadopago.com/checkout/preferences',
@@ -173,9 +176,9 @@ abstract class LknmpGatewayGiveWPHelper {
                     ),
                     'external_reference' => $reference,
                     'back_urls' => array(
-                        'success' => add_query_arg('ref', $reference, $returnUrl),
-                        'pending' => add_query_arg('ref', $reference, $returnUrl),
-                        'failure' => add_query_arg('ref', $reference, $returnUrl),
+                        'success' => $returnUrl,
+                        'pending' => $returnUrl,
+                        'failure' => $returnUrl,
                     ),
                     'auto_return' => 'approved',
                 )),
@@ -223,6 +226,29 @@ abstract class LknmpGatewayGiveWPHelper {
      * Com token de teste a conta só aceita sandbox_init_point: usar init_point
      * leva a um checkout que recusa o pagamento.
      */
+    /**
+     * URL de retorno do checkout: uma pagina do site, nunca a rota REST.
+     *
+     * O Mercado Pago devolve o doador aqui pelos botoes de voltar, e o
+     * `template_redirect` trata o pagamento. Sem esta pagina o doador via o
+     * JSON da rota REST na tela.
+     *
+     * @param string $reference Referencia da doacao.
+     * @param string $formUrl   Pagina do formulario (vazio usa a home).
+     */
+    public static function return_url(string $reference, string $formUrl = ''): string
+    {
+        $base = '' !== $formUrl ? $formUrl : home_url('/');
+
+        return add_query_arg(
+            array(
+                'lknmp_return' => '1',
+                'ref' => $reference,
+            ),
+            $base
+        );
+    }
+
     public static function checkoutUrl(string $initPoint, string $sandboxInitPoint, string $token): string {
         if ('' !== $sandboxInitPoint && false !== strpos($token, 'TEST-')) {
             return $sandboxInitPoint;

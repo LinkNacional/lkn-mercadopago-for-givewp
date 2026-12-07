@@ -1,5 +1,5 @@
-# Translation of Plugins - Link Nacional Payment Gateway for MercadoPago and GiveWP - Stable Readme (latest release) in Portuguese (Brazil)
-# This file is distributed under the same license as the Plugins - Link Nacional Payment Gateway for MercadoPago and GiveWP - Stable Readme (latest release) package.
+# Translation of Plugins - MercadoPago Checkout for GiveWP - Stable Readme (latest release) in Portuguese (Brazil)
+# This file is distributed under the same license as the Plugins - MercadoPago Checkout for GiveWP - Stable Readme (latest release) package.
 msgid ""
 msgstr ""
 "PO-Revision-Date: 2026-12-01 13:50:00+0000\n"
@@ -9,7 +9,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
 "Language: pt_BR\n"
-"Project-Id-Version: Plugins - Link Nacional Payment Gateway for MercadoPago and GiveWP - Stable Readme (latest release)\n"
+"Project-Id-Version: Plugins - MercadoPago Checkout for GiveWP - Stable Readme (latest release)\n"
 #. Found in description paragraph.
 msgid "The <a href=\"https://www.linknacional.com.br/wordpress/givewp/mercadopago/\">MercadoPago Payment Gateway for GiveWP</a> seamlessly integrates MercadoPago with the <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> donation plugin for WordPress, providing a secure and efficient solution for receiving online donations. This plugin supports multiple payment methods, recurring donations, and customizable donation forms. Enhance your donor's experience with a trusted payment gateway, boost your fundraising efforts, and manage donations effortlessly with detailed reporting and a user-friendly interface."
 msgstr "O <a href=\"https://www.linknacional.com.br/wordpress/givewp/mercadopago/\">Gateway de Pagamento MercadoPago para GiveWP</a> integra perfeitamente o MercadoPago ao plugin de doações <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> para WordPress, oferecendo uma solução segura e eficiente para receber doações online. Este plugin suporta vários métodos de pagamento, doações recorrentes e formulários de doação personalizáveis. Melhore a experiência do doador com um gateway de pagamento confiável, impulsione sua captação de recursos e gerencie as doações com relatórios detalhados e uma interface amigável."
@@ -195,6 +195,25 @@ msgstr "Checkout do Mercado Pago em um formulário de doação."
 #. Found in screenshot description.
 msgid "Payment confirmation for a completed donation."
 msgstr "Confirmação de pagamento de uma doação concluída."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<em>2026/12/07</em>\n"
+"* Fix: the gateway helper resolves WP_Error, so a failed preference returns the real error instead of a fatal.\n"
+"* Fix: the checkout error message shows the reason sent by Mercado Pago instead of a generic invalid-token warning.\n"
+"* Fix: the donation amount is parsed with the currency's own separators, so a foreign currency is no longer multiplied by 1000.\n"
+"* Fix: the back-to-site button returns the donor to the donation form instead of the JSON REST route.\n"
+"* Fix: a payment that was not completed returns to the site instead of failing with a 404.\n"
+"* New: plugin renamed to MercadoPago Checkout for GiveWP."
+msgstr ""
+"<em>07/12/2026</em>\n"
+"* Correção: o helper do gateway resolve WP_Error, então uma preferência recusada devolve o erro real em vez de um fatal.\n"
+"* Correção: a mensagem de erro do checkout mostra o motivo enviado pelo Mercado Pago em vez do aviso genérico de token inválido.\n"
+"* Correção: o valor da doação é lido com os separadores da própria moeda, então moeda estrangeira não é mais multiplicada por 1000.\n"
+"* Correção: o botão de voltar para o site leva o doador ao formulário de doação, não à rota REST que responde JSON.\n"
+"* Correção: pagamento não concluído volta para o site em vez de falhar com 404.\n"
+"* Novo: plugin renomeado para MercadoPago Checkout for GiveWP."
 
 #. Found in changelog paragraph.
 #, gp-priority: low

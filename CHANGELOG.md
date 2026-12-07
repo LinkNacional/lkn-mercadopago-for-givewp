@@ -1,3 +1,11 @@
+# 1.5.4 - 07/12/2026
+* Correção: o helper do gateway resolve `WP_Error`, então uma preferência recusada devolve o erro real em vez de um fatal.
+* Correção: a mensagem de erro do checkout mostra o motivo enviado pelo Mercado Pago em vez do aviso genérico de token inválido.
+* Correção: o valor da doação é lido com os separadores da própria moeda, então moeda estrangeira não é mais multiplicada por 1000.
+* Correção: o botão de voltar para o site leva o doador ao formulário de doação, não à rota REST que responde JSON.
+* Correção: pagamento não concluído volta para o site em vez de falhar com 404.
+* Novo: plugin renomeado para MercadoPago Checkout for GiveWP.
+
 # 1.5.3 - 01/12/2026
 * Correção: o autoloader resolve o caminho do vendor com `__DIR__`, então o gateway carrega independente do diretório de trabalho.
 * Correção: links do readme apontam para páginas da Link Nacional em vez do WordPress.org.

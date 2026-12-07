@@ -1,6 +1,49 @@
 let checkPaymentStatus = null;
 let totalElement = ''
 
+// O valor exibido no formulario vem no formato da moeda escolhida, nao no
+// formato do BRL. Com USD o campo mostra `4.385` (ponto decimal); lendo isso
+// com a regra do BRL o ponto viraria separador de milhar e a doacao de R$ 25
+// virava R$ 25.000 no checkout. O formato de cada moeda vem do PHP.
+function lknCurrencyFormat(currency) {
+    const fallback = { decimal: ',', thousand: '.' }
+    const data = (typeof lknGlobalData !== 'undefined' && lknGlobalData.currencyFormatting)
+        ? lknGlobalData.currencyFormatting
+        : {}
+
+    const format = data[String(currency || '').toUpperCase()]
+
+    if (!format) {
+        return fallback
+    }
+
+    return {
+        decimal: format.decimal_separator || fallback.decimal,
+        thousand: format.thousands_separator || fallback.thousand
+    }
+}
+
+function lknParseAmount(value, currency) {
+    const format = lknCurrencyFormat(currency)
+    let text = String(value === null || value === undefined ? '' : value)
+
+    // Mantem apenas digitos e separadores; descarta simbolo de moeda e espaco.
+    text = text.replace(/[^\d.,-]/g, '')
+
+    // Remove o separador de milhar antes de tratar o decimal.
+    if (format.thousand && format.thousand !== format.decimal) {
+        text = text.split(format.thousand).join('')
+    }
+
+    if (format.decimal !== '.') {
+        text = text.split(format.decimal).join('.')
+    }
+
+    const parsed = parseFloat(text)
+
+    return isNaN(parsed) ? NaN : parsed
+}
+
 const LknmpGatewayGiveWP = {
     id: 'lknmp-gateway-givewp',
     name: 'Mercado Pago Checkout',
@@ -201,13 +244,7 @@ const LknmpGatewayGiveWP = {
                     warningEl.textContent = "";
                 }
 
-                let replaceValue = ','
-                if (decimalSeparator.includes(',')) {
-                    replaceValue = '.'
-                }
-
-                const valueFormated = await amount.replace(/[^\d.,]/g, '').replace(new RegExp(`\\${replaceValue}`, 'g'), '').replace(',', '.')
-                floatValue = parseFloat(valueFormated);
+                floatValue = lknParseAmount(amount, lknSelectedCurrency());
 
                 const donationOf = document.querySelector('.fields-lknmp h1');
                 if (donationOf) {
@@ -260,8 +297,15 @@ const LknmpGatewayGiveWP = {
                     const data = await response.json();
 
                     if (!data || !data.preference_id || !data.reference) {
+                        // A resposta de erro traz o motivo real (ex.: moeda
+                        // recusada pela conta). Sem isso qualquer falha vira
+                        // "token invalido", que ja custou um diagnostico errado.
+                        const reason = data && data.message
+                            ? data.message
+                            : lknMercadoPagoGlobals.MessageErrorToken;
+
                         if (warningEl) {
-                            warningEl.textContent = lknMercadoPagoGlobals.MessageErrorToken;
+                            warningEl.textContent = reason;
                         }
                         return;
                     }
@@ -288,7 +332,9 @@ const LknmpGatewayGiveWP = {
                 } catch (error) {
                     console.error("Erro ao gerar preferência:", error);
                     if (warningEl) {
-                        warningEl.textContent = lknMercadoPagoGlobals.MessageErrorToken;
+                        warningEl.textContent = error && error.message
+                            ? error.message
+                            : lknMercadoPagoGlobals.MessageErrorToken;
                     }
                 }
             }
