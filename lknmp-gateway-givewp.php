@@ -13,12 +13,12 @@
  * @package           LKNMP_Mercadopago_For_Givewp
  *
  * @wordpress-plugin
- * Plugin Name:       Mercado Pago para Give
+ * Plugin Name:       MercadoPago Checkout for GiveWP
  * Requires Plugins:  give
  * Requires PHP:      8.1
  * Plugin URI:        https://www.linknacional.com.br/wordpress/givewp/
  * Description:       Mercado Pago payment gateway integrated with the GiveWP donation plugin for WordPress.
- * Version:           1.5.3
+ * Version:           1.5.4
  * Author:            Link Nacional
  * Author URI:        https://www.linknacional.com.br/wordpress/givewp//
  * License:           GPL-3.0+
@@ -44,7 +44,7 @@ use Lknmp\Gateway\Includes\LknmpGatewayGiveWPDeactivator;
  * Rename this for your plugin and update it as you release new versions.
  */
 if (! defined('LKNMP_GATEWAY_GIVEWP_VERSION')) {
-    define('LKNMP_GATEWAY_GIVEWP_VERSION', '1.5.3');
+    define('LKNMP_GATEWAY_GIVEWP_VERSION', '1.5.4');
 }
 
 if (! defined('LKNMP_GATEWAY_MIN_GIVE_VERSION')) {

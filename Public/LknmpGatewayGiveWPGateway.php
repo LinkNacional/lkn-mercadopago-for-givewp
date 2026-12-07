@@ -121,7 +121,17 @@ final class LknmpGatewayGiveWPGateway extends PaymentGateway
                 throw new Exception(esc_html__('Invalid donation amount.', 'lknmp-gateway-givewp'));
             }
 
-            $preference = LknmpGatewayGiveWPHelper::createPreference($amount, $currency, $reference);
+            // A pagina do formulario e para onde o doador volta: o Mercado
+            // Pago devolve o navegador pelos botoes de voltar, nunca para a
+            // rota REST (que responde JSON).
+            $formUrl = get_permalink((int) $donation->formId);
+
+            $preference = LknmpGatewayGiveWPHelper::createPreference(
+                $amount,
+                $currency,
+                $reference,
+                is_string($formUrl) ? $formUrl : ''
+            );
 
             if (is_wp_error($preference)) {
                 throw new Exception(esc_html($preference->get_error_message()));
@@ -194,6 +204,32 @@ final class LknmpGatewayGiveWPGateway extends PaymentGateway
      * // TO DO needs this function to appear in v3 forms
      * @since 3.0.0
      */
+    /**
+     * Formato numerico de cada moeda do Give.
+     *
+     * O formulario reescreve o campo de valor no formato da moeda escolhida:
+     * USD mostra `4.385`, BRL mostra `4,39`. O JS precisa da regra de cada
+     * moeda para nao ler o ponto decimal do USD como separador de milhar —
+     * era isso que transformava uma doacao de R$ 25 em R$ 25.000.
+     *
+     * @return array<string,array{decimal_separator:string,thousands_separator:string}>
+     */
+    private static function currency_formatting(): array
+    {
+        $formatting = array();
+
+        foreach (array_keys(give_get_currencies()) as $code) {
+            $settings = give_get_currency_formatting_settings($code);
+
+            $formatting[$code] = array(
+                'decimal_separator' => (string) $settings['decimal_separator'],
+                'thousands_separator' => (string) $settings['thousands_separator'],
+            );
+        }
+
+        return $formatting;
+    }
+
     public function enqueueScript(int $formId): void
     {
         $configs = LknmpGatewayGiveWPHelper::get_configs();
@@ -239,6 +275,9 @@ final class LknmpGatewayGiveWPGateway extends PaymentGateway
             'preferenceEndpoint' => rest_url('lknmp/v1/payments/preference'),
             'nonce' => wp_create_nonce('wp_rest'),
             'baseCurrency' => strtoupper((string) give_get_option('currency')),
+            // Formato por moeda: o campo de valor aparece no formato da moeda
+            // escolhida, entao o JS nao pode assumir a regra do BRL.
+            'currencyFormatting' => self::currency_formatting(),
             'formId' => $formId
         ));
 

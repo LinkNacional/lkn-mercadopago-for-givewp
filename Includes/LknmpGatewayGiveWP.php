@@ -164,6 +164,10 @@ final class LknmpGatewayGiveWP
         $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
         $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
         $this->loader->add_action('givewp_register_payment_gateway', $this, 'new_gateway_register');
+
+        // Retorno do checkout numa pagina do site. Sem isso o doador
+        // voltava para a rota REST e via o JSON de erro na tela.
+        $this->loader->add_action('template_redirect', $this, 'handle_checkout_return');
     }
 
     /**
@@ -309,7 +313,17 @@ final class LknmpGatewayGiveWP
             array('amount' => round($amount, 2), 'currency' => $currency),
             2 * HOUR_IN_SECONDS
         );
-        $preference = LknmpGatewayGiveWPHelper::createPreference($amount, $currency, $reference);
+        // O doador volta para o formulario de origem, nao para a home: a
+        // wallet cria a preferencia sem doacao vinculada, e sem isso o
+        // retorno perdia o contexto do formulario.
+        $formUrl = $formId > 0 ? get_permalink($formId) : '';
+
+        $preference = LknmpGatewayGiveWPHelper::createPreference(
+            $amount,
+            $currency,
+            $reference,
+            is_string($formUrl) ? $formUrl : ''
+        );
 
         if (is_wp_error($preference)) {
             return $preference;
@@ -331,17 +345,114 @@ final class LknmpGatewayGiveWP
      * Trata o retorno do checkout. O status nunca vem da URL: é consultado na
      * API do Mercado Pago e comparado ao external_reference guardado.
      */
-    public function get_handle_custom_payment_route($request)
+    /**
+     * Normaliza o payment_id que o Mercado Pago devolve na volta do checkout.
+     *
+     * Quando nada foi pago ele manda a string "null" (ou vazio). Isso nao e
+     * pagamento: tratar como valido fazia o doador receber erro 422.
+     *
+     * @param mixed $value
+     */
+    private function normalize_payment_id($value): string
     {
-        $reference = sanitize_text_field((string) $request->get_param('ref'));
-        $paymentId = sanitize_text_field((string) $request->get_param('payment_id'));
+        $paymentId = sanitize_text_field((string) $value);
 
-        if ('' === $reference || '' === $paymentId) {
-            return new WP_Error('missing_params', 'Missing parameter ref or payment_id', array('status' => 422));
+        if (in_array(strtolower($paymentId), array('', 'null', 'undefined'), true)) {
+            return '';
         }
 
-        // Rota pública que chama a API do Mercado Pago com o access token da
-        // conta: sem limite, uma referência vazada consome a quota do gateway.
+        return $paymentId;
+    }
+
+    /**
+     * Pagina do site para onde o doador volta.
+     *
+     * Nunca a rota REST: ela responde JSON, e era isso que aparecia na tela
+     * quando o doador clicava em "voltar para o site".
+     */
+    private function donation_return_page(int $donationId): string
+    {
+        if ($donationId > 0) {
+            $donation = Donation::find($donationId);
+
+            if ($donation && ! empty($donation->formId)) {
+                $permalink = get_permalink((int) $donation->formId);
+
+                if (is_string($permalink) && '' !== $permalink) {
+                    return $permalink;
+                }
+            }
+        }
+
+        return home_url('/');
+    }
+
+    /**
+     * Trata o retorno do checkout numa pagina do site.
+     *
+     * O Mercado Pago devolve o doador pelo botao de voltar; sem esta rota o
+     * navegador caia no endpoint REST e exibia o JSON de erro.
+     */
+    public function handle_checkout_return(): void
+    {
+        if (! isset($_GET['lknmp_return'])) {
+            return;
+        }
+
+        $reference = isset($_GET['ref']) ? sanitize_text_field(wp_unslash($_GET['ref'])) : '';
+
+        if ('' === $reference) {
+            wp_safe_redirect(home_url('/'));
+            exit;
+        }
+
+        $rawPaymentId = '';
+
+        if (isset($_GET['payment_id'])) {
+            $rawPaymentId = wp_unslash($_GET['payment_id']);
+        } elseif (isset($_GET['collection_id'])) {
+            $rawPaymentId = wp_unslash($_GET['collection_id']);
+        }
+
+        $paymentId = $this->normalize_payment_id($rawPaymentId);
+        $donationId = (int) get_option('lknmp_gateway_' . $reference);
+
+        // Sem doacao vinculada, a preferencia veio da wallet: ela nao cria
+        // doacao antes do submit. O doador ja esta na pagina do formulario
+        // (a back_url aponta para ela), entao a pagina renderiza normal.
+        // Redirecionar para a home aqui perdia o contexto do formulario.
+        if ($donationId <= 0) {
+            return;
+        }
+
+        $returnPage = $this->donation_return_page($donationId);
+
+        // Nada foi pago: nao ha o que verificar, so devolver ao formulario.
+        if ('' === $paymentId) {
+            wp_safe_redirect($returnPage);
+            exit;
+        }
+
+        $result = $this->process_payment_return($reference, $paymentId);
+
+        if (is_wp_error($result)) {
+            wp_safe_redirect(add_query_arg('lknmp_error', $result->get_error_code(), $returnPage));
+            exit;
+        }
+
+        wp_safe_redirect($result['redirect']);
+        exit;
+    }
+
+    /**
+     * Confere o pagamento no Mercado Pago e atualiza a doacao.
+     *
+     * @return array{redirect:string}|WP_Error
+     */
+    private function process_payment_return(string $reference, string $paymentId)
+    {
+        // Rota publica que chama a API do Mercado Pago com o access token da
+        // conta: sem limite, uma referencia vazada consome a quota do gateway.
         if (LknmpGatewayGiveWPHelper::rateLimitExceeded('ret', 30)) {
             return new WP_Error('rate_limited', 'Too many requests', array('status' => 429));
         }
@@ -388,8 +499,8 @@ final class LknmpGatewayGiveWP
 
         $mpStatus = (string) ($payment['status'] ?? '');
 
-        // A moeda cobrada precisa ser a mesma da referência. O multimoeda pode
-        // trocar a moeda do doador, e o valor só faz sentido junto dela.
+        // A moeda cobrada precisa ser a mesma da referencia. O multimoeda pode
+        // trocar a moeda do doador, e o valor so faz sentido junto dela.
         $expectedCurrency = strtoupper((string) give_get_payment_meta($donationId, 'lknmp_mp_currency'));
 
         if ('' === $expectedCurrency) {
@@ -412,8 +523,8 @@ final class LknmpGatewayGiveWP
         $donation->gatewayTransactionId = $paymentId;
 
         if ('approved' === $mpStatus) {
-            // Sem comparar valores, dá para pagar centavos e concluir uma
-            // doação de qualquer valor. Compara em centavos para evitar float.
+            // Sem comparar valores, da para pagar centavos e concluir uma
+            // doacao de qualquer valor. Compara em centavos para evitar float.
             $paidCents = (int) round(((float) ($payment['transaction_amount'] ?? 0)) * 100);
             $dueCents = (int) round(((float) $donation->amount->formatToDecimal()) * 100);
 
@@ -437,7 +548,29 @@ final class LknmpGatewayGiveWP
         $receiptId = give_get_payment_meta($donationId, '_give_payment_purchase_key');
         $redirect = home_url('/?givewp-route=donation-confirmation-receipt-view&receipt-id=' . sanitize_text_field($receiptId));
 
-        wp_safe_redirect($redirect);
+        return array('redirect' => $redirect);
+    }
+
+    /**
+     * Rota REST mantida para as preferencias antigas, que ainda apontam para
+     * ela. O fluxo novo devolve o doador pela pagina do site.
+     */
+    public function get_handle_custom_payment_route($request)
+    {
+        $reference = sanitize_text_field((string) $request->get_param('ref'));
+        $paymentId = $this->normalize_payment_id($request->get_param('payment_id'));
+
+        if ('' === $reference || '' === $paymentId) {
+            return new WP_Error('missing_params', 'Missing parameter ref or payment_id', array('status' => 422));
+        }
+
+        $result = $this->process_payment_return($reference, $paymentId);
+
+        if (is_wp_error($result)) {
+            return $result;
+        }
+
+        wp_safe_redirect($result['redirect']);
         exit;
     }
 }

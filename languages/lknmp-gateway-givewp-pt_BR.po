@@ -2,10 +2,10 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mercado Pago para Give 1.5.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lkn-mercadopago-"
-"for-givewp\n"
-"POT-Creation-Date: 2026-12-01T13:44:20+00:00\n"
+"Project-Id-Version: MercadoPago Checkout for GiveWP 1.5.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknmp-gateway-"
+"givewp\n"
+"POT-Creation-Date: 2026-12-07T17:03:15+00:00\n"
 "PO-Revision-Date: 2026-11-27T15:45:00-03:00\n"
 "Last-Translator: Link Nacional <contato@linknacional.com.br>\n"
 "Language-Team: Portugues do Brasil\n"
@@ -18,8 +18,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: lknmp-gateway-givewp.php
-msgid "Mercado Pago para Give"
-msgstr "Mercado Pago para Give"
+msgid "MercadoPago Checkout for GiveWP"
+msgstr "MercadoPago Checkout for GiveWP"
 
 #. Plugin URI of the plugin
 #: lknmp-gateway-givewp.php
@@ -121,27 +121,27 @@ msgstr ""
 "Habilitar ambiente para Debug avançado (CONSOLE - JAVASCRIPT). Atenção "
 "habilitar essa opção deixará seu site vulnerável."
 
-#: Includes/LknmpGatewayGiveWPHelper.php:70
+#: Includes/LknmpGatewayGiveWPHelper.php:71
 msgid "Activation error:"
 msgstr "Erro de ativação:"
 
-#: Includes/LknmpGatewayGiveWPHelper.php:71
+#: Includes/LknmpGatewayGiveWPHelper.php:72
 msgid "You need to have"
 msgstr "Você precisa ter o"
 
-#: Includes/LknmpGatewayGiveWPHelper.php:73
+#: Includes/LknmpGatewayGiveWPHelper.php:74
 msgid "Give"
 msgstr "Give"
 
-#: Includes/LknmpGatewayGiveWPHelper.php:74
+#: Includes/LknmpGatewayGiveWPHelper.php:75
 msgid "installed and active, version"
 msgstr "instalado e ativo, versão"
 
-#: Includes/LknmpGatewayGiveWPHelper.php:76
-msgid "for the Mercado Pago for GiveWP plugin to activate"
-msgstr "para o plugin Mercado Pago para GiveWP ativar"
+#: Includes/LknmpGatewayGiveWPHelper.php:77
+msgid "for the MercadoPago Checkout for GiveWP plugin to activate"
+msgstr "para o plugin MercadoPago Checkout for GiveWP ativar"
 
-#: Includes/LknmpGatewayGiveWPHelper.php:95
+#: Includes/LknmpGatewayGiveWPHelper.php:96
 msgid "Settings"
 msgstr "Configurações"
 
@@ -149,67 +149,67 @@ msgstr "Configurações"
 msgid "Invalid donation amount."
 msgstr "Valor da doação inválido."
 
-#: Public/LknmpGatewayGiveWPGateway.php:144
+#: Public/LknmpGatewayGiveWPGateway.php:154
 msgid "Mercado Pago did not return a checkout URL."
 msgstr "O Mercado Pago não retornou uma URL de checkout."
 
-#: Public/LknmpGatewayGiveWPGateway.php:150
+#: Public/LknmpGatewayGiveWPGateway.php:160
 msgid "Create payment"
 msgstr "Criar pagamento"
 
 #. Translators: %s is the payment error message.
-#: Public/LknmpGatewayGiveWPGateway.php:174
+#: Public/LknmpGatewayGiveWPGateway.php:184
 #, php-format
 msgid "Donation failed. Reason: %s"
 msgstr "Falha na doação. Razão: %s"
 
-#: Public/LknmpGatewayGiveWPGateway.php:202
+#: Public/LknmpGatewayGiveWPGateway.php:238
 #: Public/LknmpGatewayGiveWPPublic.php:105
 msgid "The Name field is empty. Please fill in this field before proceeding."
 msgstr ""
 "O campo Nome está vazio. Por favor, preencha este campo antes de prosseguir."
 
-#: Public/LknmpGatewayGiveWPGateway.php:203
+#: Public/LknmpGatewayGiveWPGateway.php:239
 #: Public/LknmpGatewayGiveWPPublic.php:106
 msgid "The Name field must be at least 3 letters."
 msgstr "O campo Nome deve ter no mínimo 3 letras."
 
-#: Public/LknmpGatewayGiveWPGateway.php:204
+#: Public/LknmpGatewayGiveWPGateway.php:240
 msgid ""
 "The Last Name field is empty. Please fill in this field before proceeding."
 msgstr ""
 "O campo Sobrenome está vazio. Por favor, preencha este campo antes de "
 "prosseguir."
 
-#: Public/LknmpGatewayGiveWPGateway.php:205
+#: Public/LknmpGatewayGiveWPGateway.php:241
 msgid "The Last Name field must be at least 3 letters."
 msgstr "O campo Sobrenome deve ter no mínimo 3 letras."
 
-#: Public/LknmpGatewayGiveWPGateway.php:206
+#: Public/LknmpGatewayGiveWPGateway.php:242
 #: Public/LknmpGatewayGiveWPPublic.php:107
 msgid "The Email field is empty. Please fill in this field before proceeding."
 msgstr ""
 "O campo Email está vazio. Por favor, preencha este campo antes de prosseguir."
 
-#: Public/LknmpGatewayGiveWPGateway.php:207
+#: Public/LknmpGatewayGiveWPGateway.php:243
 #: Public/LknmpGatewayGiveWPPublic.php:108
 msgid "The Email field is invalid. Please enter a valid email address."
 msgstr ""
 "O campo Email está inválido. Por favor, insira um endereço de email válido."
 
-#: Public/LknmpGatewayGiveWPGateway.php:208
+#: Public/LknmpGatewayGiveWPGateway.php:244
 msgid "Donation of "
 msgstr "Doação de "
 
-#: Public/LknmpGatewayGiveWPGateway.php:209
+#: Public/LknmpGatewayGiveWPGateway.php:245
 msgid "Mercado Pago Token was not provided or is invalid!"
 msgstr "O Token do Mercado Pago não foi fornecido ou é inválido!"
 
-#: Public/LknmpGatewayGiveWPGateway.php:210
+#: Public/LknmpGatewayGiveWPGateway.php:246
 msgid "Mercado Pago Public Key was not provided or is invalid!"
 msgstr "A Chave Pública do Mercado Pago não foi fornecida ou é inválida!"
 
-#: Public/LknmpGatewayGiveWPGateway.php:211
+#: Public/LknmpGatewayGiveWPGateway.php:247
 msgid ""
 "Payment in process, please close the current tab and follow the payment "
 "procedure in the other tab."
@@ -217,15 +217,15 @@ msgstr ""
 "Pagamento em processo, feche a guia atual e siga o procedimento de pagamento "
 "na outra aba."
 
-#: Public/LknmpGatewayGiveWPGateway.php:212
+#: Public/LknmpGatewayGiveWPGateway.php:248
 msgid "Field not found."
 msgstr "Campo não encontrado."
 
-#: Public/LknmpGatewayGiveWPGateway.php:213
+#: Public/LknmpGatewayGiveWPGateway.php:249
 msgid "Field(s) not found."
 msgstr "Campo(s) não encontrado(s)."
 
-#: Public/LknmpGatewayGiveWPGateway.php:214
+#: Public/LknmpGatewayGiveWPGateway.php:250
 msgid "Please provide a valid value."
 msgstr "Por favor, forneça um valor válido."
 
