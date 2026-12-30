@@ -1,6 +1,6 @@
 # MercadoPago Checkout for GiveWP
 Contribuidores: linknacional
-Link: https://www.linknacional.com.br/wordpress/givewp/
+Link: https://www.linknacional.com/wordpress/givewp/
 Tags: givewp, pagamento, mercadopago, cartão, doações
 Testado até: ${TESTED_UP}
 Versão estável: ${STABLE_TAG}

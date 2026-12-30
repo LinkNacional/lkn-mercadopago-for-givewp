@@ -1,6 +1,6 @@
 === MercadoPago Checkout for GiveWP ===
 Contributors: linknacional
-Donate link: https://www.linknacional.com.br/wordpress/givewp/
+Donate link: https://www.linknacional.com/wordpress/givewp/
 Tags: givewp, payment, mercadopago, card, donations
 Requires at least: 6.5
 Tested up to: 7.1
@@ -13,7 +13,7 @@ Link Nacional MercadoPago payment option for GiveWP.
 
 == Description ==
 
-The [MercadoPago Payment Gateway for GiveWP](https://www.linknacional.com.br/wordpress/givewp/mercadopago/) seamlessly integrates MercadoPago with the [GiveWP](https://www.linknacional.com.br/wordpress/givewp/) donation plugin for WordPress, providing a secure and efficient solution for receiving online donations. This plugin supports multiple payment methods, recurring donations, and customizable donation forms. Enhance your donor's experience with a trusted payment gateway, boost your fundraising efforts, and manage donations effortlessly with detailed reporting and a user-friendly interface.
+The [MercadoPago Payment Gateway for GiveWP](https://www.linknacional.com/wordpress/givewp/mercadopago/) seamlessly integrates MercadoPago with the [GiveWP](https://www.linknacional.com/wordpress/givewp/) donation plugin for WordPress, providing a secure and efficient solution for receiving online donations. This plugin supports multiple payment methods, recurring donations, and customizable donation forms. Enhance your donor's experience with a trusted payment gateway, boost your fundraising efforts, and manage donations effortlessly with detailed reporting and a user-friendly interface.
 
 [MercadoPago](https://www.mercadopago.com.br) is a leading online payment solution in Latin America, offering a comprehensive suite of services for secure and convenient financial transactions. As the fintech arm of Mercado Libre, one of the region's largest e-commerce platforms, Mercado Pago provides a reliable and user-friendly payment gateway for businesses and individuals alike.
 
@@ -31,7 +31,7 @@ This plugin adds Mercado Pago as a payment option for the GiveWP donation plugin
 
 As a payment gateway, this plugin communicates with an external API to function properly. Specifically, it connects to the following endpoint: [https://api.mercadopago.com](https://api.mercadopago.com), which is used to process transactions securely.
 
-[GiveWP](https://www.linknacional.com.br/wordpress/givewp/) is needed for the plugin to work.
+[GiveWP](https://www.linknacional.com/wordpress/givewp/) is needed for the plugin to work.
 
 JS Libraries used:
 The [MercadoPago sdk-js](https://github.com/mercadopago/sdk-js) is needed for the plugin to work. [Learn more](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro/integrate-checkout-pro/web).
@@ -42,9 +42,9 @@ As a Payment Gateway this plugin contacts these external resources to complete t
 
 **Support & More Plugins**
 
-For support or questions, visit our website at [Link Nacional](https://www.linknacional.com.br) or contact us at contato@linknacional.com.
+For support or questions, visit our website at [Link Nacional](https://www.linknacional.com) or contact us at contato@linknacional.com.
 
-Explore our other [WordPress](https://www.linknacional.com.br/wordpress/) plugins for [GiveWP](https://www.linknacional.com.br/wordpress/givewp/) at [Link Nacional — GiveWP Solutions](https://www.linknacional.com.br/wordpress/givewp/).
+Explore our other [WordPress](https://www.linknacional.com/wordpress/) plugins for [GiveWP](https://www.linknacional.com/wordpress/givewp/) at [Link Nacional — GiveWP Solutions](https://www.linknacional.com/wordpress/givewp/).
 
 **User instructions**
 

@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: lknmp-gateway-givewp.php
-msgid "https://www.linknacional.com.br/wordpress/givewp/"
+msgid "https://www.linknacional.com/wordpress/givewp/"
 msgstr ""
 
 #. Description of the plugin
@@ -36,7 +36,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: lknmp-gateway-givewp.php
-msgid "https://www.linknacional.com.br/wordpress/givewp//"
+msgid "https://www.linknacional.com/wordpress/givewp//"
 msgstr ""
 
 #: Admin/LknmpGatewayGiveWPAdmin.php:101

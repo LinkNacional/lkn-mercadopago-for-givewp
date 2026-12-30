@@ -11,8 +11,8 @@ msgstr ""
 "Language: pt_BR\n"
 "Project-Id-Version: Plugins - MercadoPago Checkout for GiveWP - Stable Readme (latest release)\n"
 #. Found in description paragraph.
-msgid "The <a href=\"https://www.linknacional.com.br/wordpress/givewp/mercadopago/\">MercadoPago Payment Gateway for GiveWP</a> seamlessly integrates MercadoPago with the <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> donation plugin for WordPress, providing a secure and efficient solution for receiving online donations. This plugin supports multiple payment methods, recurring donations, and customizable donation forms. Enhance your donor's experience with a trusted payment gateway, boost your fundraising efforts, and manage donations effortlessly with detailed reporting and a user-friendly interface."
-msgstr "O <a href=\"https://www.linknacional.com.br/wordpress/givewp/mercadopago/\">Gateway de Pagamento MercadoPago para GiveWP</a> integra perfeitamente o MercadoPago ao plugin de doações <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> para WordPress, oferecendo uma solução segura e eficiente para receber doações online. Este plugin suporta vários métodos de pagamento, doações recorrentes e formulários de doação personalizáveis. Melhore a experiência do doador com um gateway de pagamento confiável, impulsione sua captação de recursos e gerencie as doações com relatórios detalhados e uma interface amigável."
+msgid "The <a href=\"https://www.linknacional.com/wordpress/givewp/mercadopago/\">MercadoPago Payment Gateway for GiveWP</a> seamlessly integrates MercadoPago with the <a href=\"https://www.linknacional.com/wordpress/givewp/\">GiveWP</a> donation plugin for WordPress, providing a secure and efficient solution for receiving online donations. This plugin supports multiple payment methods, recurring donations, and customizable donation forms. Enhance your donor's experience with a trusted payment gateway, boost your fundraising efforts, and manage donations effortlessly with detailed reporting and a user-friendly interface."
+msgstr "O <a href=\"https://www.linknacional.com/wordpress/givewp/mercadopago/\">Gateway de Pagamento MercadoPago para GiveWP</a> integra perfeitamente o MercadoPago ao plugin de doações <a href=\"https://www.linknacional.com/wordpress/givewp/\">GiveWP</a> para WordPress, oferecendo uma solução segura e eficiente para receber doações online. Este plugin suporta vários métodos de pagamento, doações recorrentes e formulários de doação personalizáveis. Melhore a experiência do doador com um gateway de pagamento confiável, impulsione sua captação de recursos e gerencie as doações com relatórios detalhados e uma interface amigável."
 
 #. Found in description paragraph.
 msgid "<a href=\"https://www.mercadopago.com.br\">MercadoPago</a> is a leading online payment solution in Latin America, offering a comprehensive suite of services for secure and convenient financial transactions. As the fintech arm of Mercado Libre, one of the region's largest e-commerce platforms, Mercado Pago provides a reliable and user-friendly payment gateway for businesses and individuals alike."
@@ -55,8 +55,8 @@ msgid "As a payment gateway, this plugin communicates with an external API to fu
 msgstr "Como gateway de pagamento, este plugin se comunica com uma API externa para funcionar corretamente. Especificamente, ele se conecta ao seguinte endpoint: <a href=\"https://api.mercadopago.com\">https://api.mercadopago.com</a>, usado para processar transações com segurança."
 
 #. Found in description paragraph.
-msgid "<a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> is needed for the plugin to work."
-msgstr "O <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> é necessário para o plugin funcionar."
+msgid "<a href=\"https://www.linknacional.com/wordpress/givewp/\">GiveWP</a> is needed for the plugin to work."
+msgstr "O <a href=\"https://www.linknacional.com/wordpress/givewp/\">GiveWP</a> é necessário para o plugin funcionar."
 
 #. Found in description paragraph.
 msgid ""
@@ -81,12 +81,12 @@ msgid "<strong>Support & More Plugins</strong>"
 msgstr "<strong>Suporte e mais plugins</strong>"
 
 #. Found in description paragraph.
-msgid "For support or questions, visit our website at <a href=\"https://www.linknacional.com.br\">Link Nacional</a> or contact us at contato@linknacional.com."
-msgstr "Para suporte ou dúvidas, visite nosso site em <a href=\"https://www.linknacional.com.br\">Link Nacional</a> ou fale conosco em contato@linknacional.com."
+msgid "For support or questions, visit our website at <a href=\"https://www.linknacional.com\">Link Nacional</a> or contact us at contato@linknacional.com."
+msgstr "Para suporte ou dúvidas, visite nosso site em <a href=\"https://www.linknacional.com\">Link Nacional</a> ou fale conosco em contato@linknacional.com."
 
 #. Found in description paragraph.
-msgid "Explore our other <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a> plugins for <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> at <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Link Nacional — GiveWP Solutions</a>."
-msgstr "Conheça nossos outros plugins para <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a> e <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> em <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Link Nacional — Soluções para GiveWP</a>."
+msgid "Explore our other <a href=\"https://www.linknacional.com/wordpress/\">WordPress</a> plugins for <a href=\"https://www.linknacional.com/wordpress/givewp/\">GiveWP</a> at <a href=\"https://www.linknacional.com/wordpress/givewp/\">Link Nacional — GiveWP Solutions</a>."
+msgstr "Conheça nossos outros plugins para <a href=\"https://www.linknacional.com/wordpress/\">WordPress</a> e <a href=\"https://www.linknacional.com/wordpress/givewp/\">GiveWP</a> em <a href=\"https://www.linknacional.com/wordpress/givewp/\">Link Nacional — Soluções para GiveWP</a>."
 
 #. Found in description paragraph.
 msgid "<strong>User instructions</strong>"

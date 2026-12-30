@@ -5,7 +5,7 @@ namespace Lknmp\Gateway\Admin;
 /**
  * The admin-specific functionality of the plugin.
  *
- * @link       https://www.linknacional.com.br/wordpress/givewp/
+ * @link       https://www.linknacional.com/wordpress/givewp/
  * @since      1.0.0
  *
  * @package    Lknmp_Gateway_Givewp

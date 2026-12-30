@@ -23,8 +23,8 @@ msgstr "MercadoPago Checkout for GiveWP"
 
 #. Plugin URI of the plugin
 #: lknmp-gateway-givewp.php
-msgid "https://www.linknacional.com.br/wordpress/givewp/"
-msgstr "https://www.linknacional.com.br/wordpress/givewp/"
+msgid "https://www.linknacional.com/wordpress/givewp/"
+msgstr "https://www.linknacional.com/wordpress/givewp/"
 
 #. Description of the plugin
 #: lknmp-gateway-givewp.php
@@ -42,8 +42,8 @@ msgstr "Link Nacional"
 
 #. Author URI of the plugin
 #: lknmp-gateway-givewp.php
-msgid "https://www.linknacional.com.br/wordpress/givewp//"
-msgstr "https://www.linknacional.com.br/wordpress/givewp//"
+msgid "https://www.linknacional.com/wordpress/givewp//"
+msgstr "https://www.linknacional.com/wordpress/givewp//"
 
 #: Admin/LknmpGatewayGiveWPAdmin.php:101
 msgid "Production environment"

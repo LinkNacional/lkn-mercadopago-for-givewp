@@ -4,7 +4,7 @@ namespace Lknmp\Gateway\Includes;
 /**
  * Register all actions and filters for the plugin
  *
- * @link       https://www.linknacional.com.br/wordpress/givewp/
+ * @link       https://www.linknacional.com/wordpress/givewp/
  * @since      1.0.0
  *
  * @package    Lknmp_Gateway_Givewp

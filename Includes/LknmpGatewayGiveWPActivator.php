@@ -5,7 +5,7 @@ namespace Lknmp\Gateway\Includes;
 /**
  * Fired during plugin activation
  *
- * @link       https://www.linknacional.com.br/wordpress/givewp/
+ * @link       https://www.linknacional.com/wordpress/givewp/
  * @since      1.0.0
  *
  * @package    Lknmp_Gateway_Givewp
